@@ -26,9 +26,9 @@ document.addEventListener('click', (event) => {
 })
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && heroNavigation?.classList.contains('is-open')) {
     setMenuOpen(false)
-    menuToggle?.focus()
+    menuToggle?.focus({ preventScroll: true })
   }
 })
 
@@ -78,59 +78,67 @@ window.addEventListener('scroll', updateDesktopMenu, { passive: true })
 window.addEventListener('resize', updateDesktopMenu)
 updateDesktopMenu()
 
-const customCursor = document.querySelector('.custom-cursor')
-const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
-let cursorX = -100
-let cursorY = -100
-let cursorFrame = 0
+const cursorTrail = document.querySelector('.cursor-trail')
 
-const renderCustomCursor = () => {
-  cursorFrame = 0
-  customCursor?.style.setProperty('--cursor-x', `${cursorX}px`)
-  customCursor?.style.setProperty('--cursor-y', `${cursorY}px`)
+if (cursorTrail) {
+  const trailEnabled = window.matchMedia(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+  )
+  let targetX = 0
+  let targetY = 0
+  let trailX = 0
+  let trailY = 0
+  let trailFrame = 0
+
+  const paintTrail = () => {
+    cursorTrail.style.setProperty('--cursor-x', `${trailX}px`)
+    cursorTrail.style.setProperty('--cursor-y', `${trailY}px`)
+  }
+
+  const followPointer = () => {
+    trailFrame = 0
+    const dx = targetX - trailX
+    const dy = targetY - trailY
+
+    if (Math.hypot(dx, dy) < 0.3) {
+      trailX = targetX
+      trailY = targetY
+    } else {
+      trailX += dx * 0.22
+      trailY += dy * 0.22
+      trailFrame = requestAnimationFrame(followPointer)
+    }
+
+    paintTrail()
+  }
+
+  const hideTrail = () => {
+    cursorTrail.classList.remove('is-visible')
+    cancelAnimationFrame(trailFrame)
+    trailFrame = 0
+  }
+
+  document.addEventListener('pointermove', (event) => {
+    if (!trailEnabled.matches || event.pointerType !== 'mouse') return
+
+    targetX = event.clientX + 10
+    targetY = event.clientY + 10
+    if (!cursorTrail.classList.contains('is-visible')) {
+      trailX = targetX
+      trailY = targetY
+      paintTrail()
+      cursorTrail.classList.add('is-visible')
+    } else if (!trailFrame) {
+      trailFrame = requestAnimationFrame(followPointer)
+    }
+  }, { passive: true })
+
+  document.addEventListener('pointerout', (event) => {
+    if (!event.relatedTarget) hideTrail()
+  })
+  window.addEventListener('blur', hideTrail)
+  trailEnabled.addEventListener('change', hideTrail)
 }
-
-const requestCursorRender = () => {
-  if (cursorFrame) return
-  cursorFrame = requestAnimationFrame(renderCustomCursor)
-}
-
-document.addEventListener(
-  'mousemove',
-  (event) => {
-    if (!finePointerQuery.matches) return
-
-    cursorX = event.clientX
-    cursorY = event.clientY
-    document.documentElement.classList.add('custom-cursor-active')
-    customCursor?.classList.add('is-visible')
-    requestCursorRender()
-  },
-  { passive: true },
-)
-
-document.addEventListener('mousedown', () => {
-  customCursor?.classList.add('is-down')
-})
-
-document.addEventListener('mouseup', () => {
-  customCursor?.classList.remove('is-down')
-})
-
-document.addEventListener('mouseout', (event) => {
-  if (!event.relatedTarget)
-    customCursor?.classList.remove('is-visible', 'is-down')
-})
-
-window.addEventListener('blur', () => {
-  document.documentElement.classList.remove('custom-cursor-active')
-  customCursor?.classList.remove('is-visible', 'is-down')
-})
-
-finePointerQuery.addEventListener('change', () => {
-  document.documentElement.classList.remove('custom-cursor-active')
-  customCursor?.classList.remove('is-visible', 'is-down')
-})
 
 const form = document.querySelector('.signup__form')
 const status = document.querySelector('.form-status')
@@ -174,411 +182,253 @@ form?.addEventListener('submit', async (event) => {
   }
 })
 
-const audienceOptions = [...document.querySelectorAll('.audience__option')]
-const audienceSection = document.querySelector('#audience')
-const audienceContent = document.querySelector('.audience__content')
-const audiencePreview = document.querySelector('.audience__preview')
-const audienceImage = document.querySelector('.audience__preview img')
-const benefitsSection = document.querySelector('#benefits')
-const benefitItems = [...document.querySelectorAll('#benefits .feature')]
-let currentAudienceOption = null
-let scrollPhotoFrame = 0
+const heroEqualizer = document.querySelector('.hero__equalizer')
 
-const positionAudiencePreview = (option) => {
-  if (!option || !audienceContent || !audiencePreview) return
+if (heroEqualizer && document.fonts && typeof ResizeObserver === 'function') {
+  const letters = [...heroEqualizer.querySelectorAll('.hero__letter')]
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('2d', { willReadFrequently: true })
 
-  if (window.matchMedia('(max-width: 600px)').matches) {
-    audienceContent.style.removeProperty('--audience-preview-top')
-    return
-  }
-
-  const contentRect = audienceContent.getBoundingClientRect()
-  const optionRect = option.getBoundingClientRect()
-  const top =
-    optionRect.top -
-    contentRect.top +
-    (optionRect.height - audiencePreview.offsetHeight) / 2
-
-  audienceContent.style.setProperty('--audience-preview-top', `${top}px`)
-}
-
-const showAudienceOption = (option) => {
-  if (!option) return
-
-  if (currentAudienceOption === option) {
-    positionAudiencePreview(option)
-    return
-  }
-
-  currentAudienceOption = option
-  audiencePreview?.classList.remove('is-visible')
-
-  audienceOptions.forEach((item) => {
-    item.classList.toggle('is-active', item === option)
-  })
-
-  if (audienceImage) {
-    audienceImage.sizes = '(max-width: 600px) 92vw, 13.2813vw'
-    audienceImage.srcset = option.dataset.srcset || ''
-    audienceImage.src = option.dataset.image
-    audienceImage.alt = option.dataset.alt
-  }
-
-  positionAudiencePreview(option)
-  requestAnimationFrame(() => {
-    if (currentAudienceOption === option) {
-      audiencePreview?.classList.add('is-visible')
+  const findRuns = (length, isFilled) => {
+    const runs = []
+    let start = -1
+    for (let index = 0; index <= length; index += 1) {
+      if (index < length && isFilled(index)) {
+        if (start === -1) start = index
+      } else if (start !== -1) {
+        runs.push([start, index])
+        start = -1
+      }
     }
-  })
+    return runs
+  }
+
+  const splitGlyph = (letter, letterIndex) => {
+    const source = letter.firstElementChild
+    const glyph = source.textContent
+    const { width, height, top } = source.getBoundingClientRect()
+    if (!width || !height) return
+
+    // Measure the browser's baseline so the slices match the existing text.
+    const baselineMarker = document.createElement('span')
+    baselineMarker.style.display = 'inline-block'
+    source.append(baselineMarker)
+    const baseline = baselineMarker.getBoundingClientRect().top - top
+    baselineMarker.remove()
+
+    const { fontSize, fontWeight, fontFamily } = getComputedStyle(source)
+    const scale = Math.max(1, Math.ceil(300 / parseFloat(fontSize)))
+    canvas.width = Math.ceil(width * scale)
+    canvas.height = Math.ceil(height * scale)
+    context.scale(scale, scale)
+    context.font = `${fontWeight} ${fontSize} ${fontFamily}`
+    context.fillText(glyph, 0, baseline)
+
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+    const hasPixel = (x, y) => data[(y * canvas.width + x) * 4 + 3] > 0
+    const columns = findRuns(canvas.width, (x) => {
+      for (let y = 0; y < canvas.height; y += 1) {
+        if (hasPixel(x, y)) return true
+      }
+      return false
+    })
+
+    const modules = document.createDocumentFragment()
+    columns.forEach(([left, right], columnIndex) => {
+      const rows = findRuns(canvas.height, (y) => {
+        for (let x = left; x < right; x += 1) {
+          if (hasPixel(x, y)) return true
+        }
+        return false
+      })
+
+      rows.forEach(([top, bottom], rowIndex) => {
+        const module = document.createElement('span')
+        const art = document.createElement('span')
+        module.className = 'hero__module'
+        art.className = 'hero__module-art'
+        art.dataset.glyph = glyph
+        module.style.setProperty('--module-x', `${left / scale}px`)
+        module.style.setProperty('--module-y', `${top / scale}px`)
+        module.style.setProperty('--module-width', `${(right - left) / scale}px`)
+        module.style.setProperty('--module-height', `${(bottom - top) / scale}px`)
+        module.style.setProperty('--module-delay', `${-110 * (letterIndex * 3 + columnIndex) - rowIndex * 230}ms`)
+        module.style.setProperty('--module-tempo', `${2300 + ((columnIndex + rowIndex) % 4) * 170}ms`)
+        module.append(art)
+        modules.append(module)
+      })
+    })
+
+    if (modules.childElementCount < 2) return
+    letter.style.setProperty('--glyph-width', `${width}px`)
+    letter.style.setProperty('--glyph-height', `${height}px`)
+    letter.replaceChildren(source, modules)
+    letter.classList.add('is-modular')
+  }
+
+  if (context) {
+    Promise.all([
+      document.fonts.load('400 24px EQUALIZER'),
+      document.fonts.load('700 24px EQUALIZER'),
+    ]).then((faces) => {
+      if (faces.some((loaded) => !loaded.length)) return
+      const observer = new ResizeObserver(() => letters.forEach(splitGlyph))
+      observer.observe(heroEqualizer)
+    }).catch(() => {
+      // The wordmark remains readable as text if the font cannot be loaded.
+    })
+  }
 }
 
-const hideAudiencePreview = () => {
-  currentAudienceOption = null
-  audienceOptions.forEach((item) => item.classList.remove('is-active'))
-  audiencePreview?.classList.remove('is-visible')
+const aboutCopy = document.querySelector('.band-about__copy')
+
+if (aboutCopy && CSS.supports('background-clip', 'text')) {
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  let wordCount = 0
+  let aboutFrame = 0
+
+  for (const block of aboutCopy.querySelectorAll('h2, p')) {
+    for (const node of [...block.childNodes]) {
+      if (node.nodeType !== Node.TEXT_NODE) continue
+
+      const parts = node.textContent.match(/\s+|\S+/g) ?? []
+      node.replaceWith(...parts.map((part) => {
+        if (!part.trim()) return part
+
+        const word = document.createElement('span')
+        word.className = 'band-about__word'
+        word.style.setProperty('--word-index', wordCount)
+        word.textContent = part
+        wordCount += 1
+        return word
+      }))
+    }
+  }
+
+  const updateAboutReveal = () => {
+    aboutFrame = 0
+    if (!motion.matches) return
+
+    const { top, height } = aboutCopy.getBoundingClientRect()
+    const start = window.innerHeight * 0.78
+    const distance = Math.max(height + window.innerHeight * 0.08, window.innerHeight * 0.28)
+    const progress = Math.min(1, Math.max(0, (start - top) / distance))
+    aboutCopy.style.setProperty('--about-progress', progress * wordCount)
+  }
+
+  const requestAboutReveal = () => {
+    if (motion.matches && !aboutFrame) {
+      aboutFrame = requestAnimationFrame(updateAboutReveal)
+    }
+  }
+
+  window.addEventListener('scroll', requestAboutReveal, { passive: true })
+  window.addEventListener('resize', requestAboutReveal)
+  motion.addEventListener('change', requestAboutReveal)
+  document.fonts?.ready.then(requestAboutReveal)
+  requestAboutReveal()
+}
+
+const concert = document.querySelector('.concert')
+
+if (concert) {
+  const stage = concert.querySelector('.concert__stage')
+  const words = [...concert.querySelectorAll('.concert__title span')]
+  const frames = [...concert.querySelectorAll('.concert__frame')]
+  const mobile = window.matchMedia('(max-width: 800px)')
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
+  const clampProgress = (progress) => Math.min(1, Math.max(0, progress))
+  const easeOut = (progress) => 1 - (1 - clampProgress(progress)) ** 3
+  let animationFrame = 0
+  let activeFrame = -1
+
+  const moveWords = (progress, distance, unit) => {
+    const offset = distance * (1 - progress)
+    words[0].style.setProperty('--concert-word-x', `${-offset}${unit}`)
+    words[1].style.setProperty('--concert-word-x', `${offset}${unit}`)
+  }
+
+  const updateConcert = () => {
+    animationFrame = 0
+    concert.classList.toggle('is-scroll-animated', motion.matches)
+    if (!motion.matches) return
+
+    const { top } = concert.getBoundingClientRect()
+    if (mobile.matches) {
+      const progress = (window.innerHeight * 0.82 - top) / (window.innerHeight * 0.22)
+      moveWords(easeOut(progress), 115, '%')
+      return
+    }
+
+    const scrollDistance = Math.max(1, concert.offsetHeight - stage.offsetHeight)
+    const lead = Math.min(scrollDistance * 0.45, window.innerHeight * 0.3)
+    const progress = clampProgress((lead - top) / (scrollDistance + lead))
+    const photo = easeOut((progress - 0.04) / 0.7)
+    const caption = easeOut((progress - 0.34) / 0.36)
+
+    moveWords(easeOut((progress - 0.02) / 0.62), 62, 'vw')
+    concert.style.setProperty('--concert-inset-y', `${44 * (1 - photo)}%`)
+    concert.style.setProperty('--concert-inset-x', `${46 * (1 - photo)}%`)
+    concert.style.setProperty('--concert-photo-y', `${48 * (1 - photo)}vh`)
+    concert.style.setProperty('--concert-photo-scale', String(0.82 + 0.18 * photo))
+    concert.style.setProperty('--concert-caption-opacity', String(caption))
+    concert.style.setProperty('--concert-caption-y', `${3 * (1 - caption)}vw`)
+
+    const frame = Math.min(frames.length, Math.floor(clampProgress(-top / scrollDistance) * 6))
+    if (frame !== activeFrame) {
+      frames[activeFrame]?.classList.remove('is-current')
+      frames[frame]?.classList.add('is-current')
+      activeFrame = frame
+    }
+  }
+
+  const requestConcertUpdate = () => {
+    if (!animationFrame) animationFrame = requestAnimationFrame(updateConcert)
+  }
+
+  window.addEventListener('scroll', requestConcertUpdate, { passive: true })
+  window.addEventListener('resize', requestConcertUpdate)
+  motion.addEventListener('change', requestConcertUpdate)
+  requestConcertUpdate()
+}
+
+document.querySelectorAll('.service-process__toggle').forEach((toggle) => {
+  const card = toggle.closest('.service-process__card')
+  const photo = card.querySelector('.service-process__back')
+
+  toggle.addEventListener('click', () => {
+    const flipped = card.classList.toggle('is-flipped')
+    toggle.setAttribute('aria-pressed', String(flipped))
+    photo.setAttribute('aria-hidden', String(!flipped))
+  })
+})
+
+const audienceOptions = [...document.querySelectorAll('.service-audience__options button')]
+const audiencePhoto = document.querySelector('.service-audience__photo')
+const audienceLead = document.querySelector('.service-audience__lead')
+const audienceDescriptions = audienceLead?.querySelectorAll('[data-audience-copy]')
+const defaultAudience = audienceOptions.find((option) => option.getAttribute('aria-pressed') === 'true')
+
+if (audienceLead && typeof IntersectionObserver === 'function') {
+  const audienceObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    audienceLead.classList.add('is-in-view')
+    audienceObserver.disconnect()
+  }, { threshold: 0.25 })
+
+  audienceObserver.observe(audienceLead)
 }
 
 audienceOptions.forEach((option) => {
-  const image = new Image()
-  image.src = option.dataset.image
-})
-
-const getClosestScrollItem = (section, items, viewportAnchorRatio = 0.56) => {
-  if (!section || !items.length) return null
-
-  const sectionRect = section.getBoundingClientRect()
-  if (sectionRect.bottom <= 0 || sectionRect.top >= window.innerHeight)
-    return null
-
-  const viewportAnchor = window.innerHeight * viewportAnchorRatio
-
-  return items.reduce((closest, item) => {
-    const itemRect = item.getBoundingClientRect()
-    const itemCenter = itemRect.top + itemRect.height / 2
-    const closestRect = closest.getBoundingClientRect()
-    const closestCenter = closestRect.top + closestRect.height / 2
-
-    return Math.abs(itemCenter - viewportAnchor) <
-      Math.abs(closestCenter - viewportAnchor)
-      ? item
-      : closest
+  option.addEventListener('click', () => {
+    audienceOptions.forEach((item) => {
+      item.setAttribute('aria-pressed', String(item === option))
+    })
+    audienceDescriptions?.forEach((description) => {
+      description.hidden = description.dataset.audienceCopy !== option.dataset.audience
+    })
+    audiencePhoto.classList.toggle('has-alternative', option !== defaultAudience)
+    audiencePhoto.style.backgroundImage = `url("${option.dataset.image}")`
+    audiencePhoto.setAttribute('aria-label', option.dataset.alt)
   })
-}
-
-const updateScrollPhotoScenes = () => {
-  scrollPhotoFrame = 0
-
-  const activeBenefit = getClosestScrollItem(benefitsSection, benefitItems)
-  benefitItems.forEach((item) => {
-    item.classList.toggle('is-active', item === activeBenefit)
-  })
-
-  const activeAudienceOption = getClosestScrollItem(
-    audienceSection,
-    audienceOptions,
-    window.matchMedia('(max-width: 600px)').matches ? 0.24 : 0.56,
-  )
-
-  if (activeAudienceOption) {
-    showAudienceOption(activeAudienceOption)
-  } else {
-    hideAudiencePreview()
-  }
-}
-
-const requestScrollPhotoUpdate = () => {
-  if (scrollPhotoFrame) return
-  scrollPhotoFrame = requestAnimationFrame(updateScrollPhotoScenes)
-}
-
-window.addEventListener('resize', () => {
-  if (currentAudienceOption) positionAudiencePreview(currentAudienceOption)
-  requestScrollPhotoUpdate()
-})
-
-window.addEventListener('scroll', requestScrollPhotoUpdate, { passive: true })
-requestScrollPhotoUpdate()
-
-const problemSection = document.querySelector('.problem')
-const problemImages = [...document.querySelectorAll('.problem__media img')]
-const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-const mobileProblemAnimationQuery = window.matchMedia('(max-width: 600px)')
-const desktopProblemAnimationQuery = window.matchMedia('(min-width: 1025px)')
-let problemAnimationFrame = 0
-
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
-
-const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3)
-
-const setProblemImage = (index) => {
-  problemImages.forEach((image, imageIndex) => {
-    image.classList.toggle('is-current', imageIndex === index)
-  })
-}
-
-const updateProblemAnimation = () => {
-  problemAnimationFrame = 0
-  if (!problemSection) return
-
-  const rect = problemSection.getBoundingClientRect()
-
-  if (mobileProblemAnimationQuery.matches) {
-    const mobileAnimationStart = window.innerHeight * 0.82
-    const mobileAnimationDistance = Math.max(1, window.innerHeight * 0.22)
-    const mobileProgress = reduceMotionQuery.matches
-      ? 1
-      : clamp((mobileAnimationStart - rect.top) / mobileAnimationDistance)
-    const mobileWordProgress = easeOutCubic(mobileProgress)
-
-    problemSection.style.setProperty(
-      '--problem-mobile-left-x',
-      `${-115 * (1 - mobileWordProgress)}%`,
-    )
-    problemSection.style.setProperty(
-      '--problem-mobile-right-x',
-      `${115 * (1 - mobileWordProgress)}%`,
-    )
-
-    setProblemImage(problemImages.length - 1)
-    return
-  }
-
-  const scrollDistance = Math.max(
-    1,
-    problemSection.offsetHeight - window.innerHeight,
-  )
-  const desktopAnimationLead = desktopProblemAnimationQuery.matches
-    ? Math.min(scrollDistance * 0.45, window.innerHeight * 0.3)
-    : 0
-  const rawProgress = reduceMotionQuery.matches
-    ? 1
-    : clamp(
-        (desktopAnimationLead - rect.top) /
-          (scrollDistance + desktopAnimationLead),
-      )
-  const imageSequenceProgress = reduceMotionQuery.matches
-    ? 1
-    : clamp(-rect.top / scrollDistance)
-  const wordProgress = easeOutCubic(clamp((rawProgress - 0.02) / 0.62))
-  const mediaProgress = easeOutCubic(clamp((rawProgress - 0.04) / 0.7))
-  const copyProgress = easeOutCubic(clamp((rawProgress - 0.34) / 0.36))
-
-  problemSection.style.setProperty(
-    '--problem-left-x',
-    `${-62 * (1 - wordProgress)}vw`,
-  )
-  problemSection.style.setProperty(
-    '--problem-right-x',
-    `${62 * (1 - wordProgress)}vw`,
-  )
-  problemSection.style.setProperty(
-    '--problem-media-inset-y',
-    `${44 * (1 - mediaProgress)}%`,
-  )
-  problemSection.style.setProperty(
-    '--problem-media-inset-x',
-    `${46 * (1 - mediaProgress)}%`,
-  )
-  problemSection.style.setProperty(
-    '--problem-media-scale',
-    String(0.82 + 0.18 * mediaProgress),
-  )
-  problemSection.style.setProperty(
-    '--problem-media-y',
-    `${48 * (1 - mediaProgress)}vh`,
-  )
-  problemSection.style.setProperty(
-    '--problem-copy-opacity',
-    String(copyProgress),
-  )
-  problemSection.style.setProperty(
-    '--problem-copy-y',
-    `${3 * (1 - copyProgress)}vw`,
-  )
-
-  const imageIndex = reduceMotionQuery.matches
-    ? problemImages.length - 1
-    : Math.min(problemImages.length - 1, Math.floor(imageSequenceProgress * 6))
-  setProblemImage(imageIndex)
-}
-
-const requestProblemAnimationUpdate = () => {
-  if (problemAnimationFrame) return
-  problemAnimationFrame = requestAnimationFrame(updateProblemAnimation)
-}
-
-window.addEventListener('scroll', requestProblemAnimationUpdate, {
-  passive: true,
-})
-window.addEventListener('resize', requestProblemAnimationUpdate)
-reduceMotionQuery.addEventListener('change', requestProblemAnimationUpdate)
-mobileProblemAnimationQuery.addEventListener(
-  'change',
-  requestProblemAnimationUpdate,
-)
-requestProblemAnimationUpdate()
-
-const stepsSlider = document.querySelector('.steps')
-const stepSlides = [...document.querySelectorAll('.step')]
-const previousStep = document.querySelector('.slider-control--prev')
-const nextStep = document.querySelector('.slider-control--next')
-
-const getCurrentStepIndex = () => {
-  if (!stepsSlider || !stepSlides.length) return 0
-
-  const sliderCenter = stepsSlider.scrollLeft + stepsSlider.clientWidth / 2
-
-  return stepSlides.reduce((closestIndex, slide, index) => {
-    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2
-    const closestSlide = stepSlides[closestIndex]
-    const closestCenter = closestSlide.offsetLeft + closestSlide.offsetWidth / 2
-
-    return Math.abs(slideCenter - sliderCenter) <
-      Math.abs(closestCenter - sliderCenter)
-      ? index
-      : closestIndex
-  }, 0)
-}
-
-const updateStepOpacity = () => {
-  const currentStep = getCurrentStepIndex()
-
-  stepSlides.forEach((slide, index) => {
-    slide.classList.toggle('is-upcoming', index > currentStep)
-  })
-}
-
-const scrollToStep = (index, behavior = 'smooth') => {
-  if (!stepsSlider || !stepSlides.length) return
-
-  const targetSlide = Math.min(stepSlides.length - 1, Math.max(0, index))
-  const target = stepSlides[targetSlide]
-  const targetLeft =
-    target.offsetLeft + target.offsetWidth / 2 - stepsSlider.clientWidth / 2
-
-  stepsSlider.scrollTo({ left: targetLeft, behavior })
-}
-
-const moveSlider = (direction) => {
-  if (!stepsSlider || !stepSlides.length) return
-
-  const currentSlide = getCurrentStepIndex()
-  scrollToStep(currentSlide + direction)
-}
-
-previousStep?.addEventListener('click', () => moveSlider(-1))
-nextStep?.addEventListener('click', () => moveSlider(1))
-
-let stepsScrollFrame
-
-stepsSlider?.addEventListener(
-  'scroll',
-  () => {
-    cancelAnimationFrame(stepsScrollFrame)
-    stepsScrollFrame = requestAnimationFrame(updateStepOpacity)
-  },
-  { passive: true },
-)
-
-updateStepOpacity()
-
-stepsSlider?.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault()
-    moveSlider(-1)
-  }
-
-  if (event.key === 'ArrowRight') {
-    event.preventDefault()
-    moveSlider(1)
-  }
-})
-
-const desktopStepsDragQuery = window.matchMedia(
-  '(min-width: 1025px) and (pointer: fine)',
-)
-let stepsDragPointerId = null
-let stepsDragStartX = 0
-let stepsDragStartScrollLeft = 0
-let stepsDragMoved = false
-
-stepsSlider?.addEventListener('pointerdown', (event) => {
-  if (
-    !desktopStepsDragQuery.matches ||
-    !event.isPrimary ||
-    event.button !== 0
-  ) {
-    return
-  }
-
-  stepsDragPointerId = event.pointerId
-  stepsDragStartX = event.clientX
-  stepsDragStartScrollLeft = stepsSlider.scrollLeft
-  stepsDragMoved = false
-  stepsSlider.classList.add('is-dragging')
-  stepsSlider.setPointerCapture(event.pointerId)
-})
-
-stepsSlider?.addEventListener('pointermove', (event) => {
-  if (event.pointerId !== stepsDragPointerId) return
-
-  const dragDistance = event.clientX - stepsDragStartX
-  if (Math.abs(dragDistance) > 4) stepsDragMoved = true
-  if (stepsDragMoved) event.preventDefault()
-  stepsSlider.scrollLeft = stepsDragStartScrollLeft - dragDistance
-})
-
-const finishStepsDrag = (event) => {
-  if (event.pointerId !== stepsDragPointerId) return
-
-  if (stepsSlider.hasPointerCapture(event.pointerId)) {
-    stepsSlider.releasePointerCapture(event.pointerId)
-  }
-
-  stepsSlider.classList.remove('is-dragging')
-  if (stepsDragMoved) scrollToStep(getCurrentStepIndex())
-  stepsDragPointerId = null
-  stepsDragMoved = false
-}
-
-stepsSlider?.addEventListener('pointerup', finishStepsDrag)
-stepsSlider?.addEventListener('pointercancel', finishStepsDrag)
-stepsSlider?.addEventListener('dragstart', (event) => {
-  if (desktopStepsDragQuery.matches) event.preventDefault()
-})
-
-const pricesSlider = document.querySelector('.prices')
-const priceSlides = [...document.querySelectorAll('#pricing .prices article')]
-const previousPrice = document.querySelector('.pricing-control--prev')
-const nextPrice = document.querySelector('.pricing-control--next')
-
-const movePricesSlider = (direction) => {
-  if (!pricesSlider || !priceSlides.length) return
-
-  const slideWidth = priceSlides[0].getBoundingClientRect().width
-  const currentSlide = Math.round(pricesSlider.scrollLeft / slideWidth)
-  const targetSlide = Math.min(
-    priceSlides.length - 1,
-    Math.max(0, currentSlide + direction),
-  )
-
-  pricesSlider.scrollTo({
-    left: targetSlide * slideWidth,
-    behavior: 'smooth',
-  })
-}
-
-previousPrice?.addEventListener('click', () => movePricesSlider(-1))
-nextPrice?.addEventListener('click', () => movePricesSlider(1))
-
-pricesSlider?.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault()
-    movePricesSlider(-1)
-  }
-
-  if (event.key === 'ArrowRight') {
-    event.preventDefault()
-    movePricesSlider(1)
-  }
 })

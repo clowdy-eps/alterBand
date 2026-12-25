@@ -50,13 +50,6 @@
     />
     <link rel="canonical" href="https://alterband.ru/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      as="image"
-      href="images/backSection1.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
     <link rel="stylesheet" href="style.css" />
     <title>Alter Band — поиск сессионных рок-музыкантов</title>
   </head>
@@ -70,16 +63,18 @@
         /></div
     ></noscript>
     <header class="hero" id="top">
+      <a class="hero__brand" href="#top" aria-label="Alter Band">
+        <img src="images/hero-logo-divider.svg" alt="" width="2" height="45" />
+        <span aria-hidden="true">AB</span>
+      </a>
       <nav class="nav container" aria-label="Основная навигация">
         <div class="nav__links" id="mobile-menu">
           <a href="#about">О нас</a>
           <a href="#benefits">Преимущества</a>
-          <a href="#audience">Для кого</a>
           <a href="#process">Как работает</a>
           <a href="#faq">FAQ</a>
         </div>
         <div class="nav__actions">
-          <a class="nav__cta" href="#signup">Попробовать</a>
           <button
             class="nav__toggle"
             type="button"
@@ -88,387 +83,204 @@
           >
             Меню
           </button>
+          <a class="nav__cta" href="#signup">Ранний доступ</a>
         </div>
       </nav>
-      <div class="hero__content container">
-        <div class="wordmark" aria-label="Alter Band">
-          <span>Alter</span><i>Band</i>
+      <div class="hero__intro">
+        <h1 class="hero__title">Сервис для поиска<br />сессионных музыкантов</h1>
+        <div class="hero__equalizer" role="img" aria-label="Alter Band">
+          <span class="hero__equalizer-word" aria-hidden="true">
+            <span class="hero__letter"><span>A</span></span>
+            <span class="hero__letter hero__letter--pulse hero__letter--tight"><span>L</span></span>
+            <span class="hero__letter hero__letter--pulse"><span>T</span></span>
+            <span class="hero__letter hero__letter--pulse"><span>E</span></span>
+            <span class="hero__letter hero__letter--pulse"><span>R</span></span>
+          </span>
+          <span class="hero__equalizer-word" aria-hidden="true">
+            <span class="hero__letter"><span>B</span></span>
+            <span class="hero__letter"><span>A</span></span>
+            <span class="hero__letter hero__letter--pulse"><span>N</span></span>
+            <span class="hero__letter"><span>D</span></span>
+          </span>
         </div>
-        <h1>Найди рок-музыканта<br />за 24 часа</h1>
-        <a class="hero__scroll" href="#about">Листай, чтобы узнать больше ↓</a>
-        <button class="hero__listen" type="button" aria-label="Слушать">
-          <span aria-hidden="true"></span>Слушать
-        </button>
       </div>
     </header>
 
     <main>
-      <section class="section section--dark" id="about">
-        <div class="container section-grid">
-          <p class="eyebrow">О нас</p>
-          <div class="section-copy">
-            <h2>
-              <span>Alter Band помогает найти</span>
-              <span>сессионных музыкантов</span>
-              <span>под конкретный проект.</span>
-            </h2>
-            <p>
-              <span>Послушай, как они играют, и обсуди</span>
-              <span>условия с теми, кто подходит по звучанию.</span>
-            </p>
-          </div>
-          <div class="about-images">
-            <img
-              class="about-images__detail"
-              src="images/about-detail.webp"
-              width="1254"
-              height="1254"
-              loading="lazy"
-              decoding="async"
-              alt="Музыкант на сцене"
-            />
-            <img
-              class="about-images__main"
-              src="images/about-musician.webp"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              alt="Гитаристка выступает на сцене"
-            />
-          </div>
+      <section class="band-about section--dark" id="about">
+        <p class="band-about__label">О нас</p>
+        <div class="band-about__copy">
+          <h2>
+            Alter Band — сервис, в котором можно найти сессионного музыканта
+            под конкретный проект, оценить его исполнение по видео
+            <br />и договориться о сотрудничестве.
+          </h2>
+          <p>
+            Вместо поиска по разрозненным площадкам — единое пространство для
+            знакомства музыкантов и совместной работы.
+          </p>
+        </div>
+        <div class="band-about__photo band-about__photo--main">
+          <img class="band-about__base" src="images/redesign-about-main-base.png" alt="" loading="lazy" decoding="async" />
+          <img class="band-about__crop" src="images/redesign-about-guitarist.png" alt="Гитарист на сцене" loading="lazy" decoding="async" />
+        </div>
+        <div class="band-about__photo band-about__photo--detail" aria-hidden="true">
+          <img class="band-about__base" src="images/redesign-about-detail-base.png" alt="" loading="lazy" decoding="async" />
+          <img class="band-about__crop" src="images/redesign-about-guitarist.png" alt="" loading="lazy" decoding="async" />
         </div>
       </section>
 
-      <section class="section problem">
-        <div class="problem__sticky">
-          <div class="container problem__inner">
-            <h2><span>Спасаем</span><span>концерты</span></h2>
-            <div
-              class="problem__media"
-              role="img"
-              aria-label="Гитарист выступает на концерте"
-            >
-              <img
-                src="images/about-detail.webp"
-                width="1254"
-                height="1254"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                aria-hidden="true"
-              />
-              <img
-                src="images/audience-musician.webp"
-                width="1254"
-                height="1254"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                aria-hidden="true"
-              />
-              <img
-                src="images/benefits-musician.webp"
-                width="1161"
-                height="1354"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                aria-hidden="true"
-              />
-              <img
-                class="is-current"
-                src="images/concert-musician.webp"
-                width="1254"
-                height="1254"
-                loading="lazy"
-                decoding="async"
-                alt=""
-                aria-hidden="true"
-              />
-            </div>
-            <p>
-              Знакомые заняты. А концерт уже через неделю.... найти музыканта<br />и
-              договориться всё ещё нужно.
-            </p>
+      <section class="concert section--dark" aria-labelledby="concert-title">
+        <div class="concert__stage">
+          <h2 class="concert__title" id="concert-title">
+            <span>Спасаем</span> <span>концерты</span>
+          </h2>
+          <div class="concert__photo">
+            <img class="concert__base" src="images/redesign-concert-base.png" alt="" loading="lazy" decoding="async" />
+            <img class="concert__crop" src="images/redesign-concert-singer.png" alt="Вокалист с микрофоном на сцене" loading="lazy" decoding="async" />
+            <img class="concert__frame" src="images/about-detail.webp" alt="" loading="lazy" decoding="async" />
+            <img class="concert__frame" src="images/audience-musician.webp" alt="" loading="lazy" decoding="async" />
+            <img class="concert__frame" src="images/benefits-musician.webp" alt="" loading="lazy" decoding="async" />
           </div>
+          <p class="concert__caption">
+            Концерт уже завтра, а басиста нет?<br />
+            Не проблема — у нас ты быстро найдёшь профессионального сессионщика!
+          </p>
         </div>
       </section>
 
-      <section class="section" id="benefits">
-        <div class="container">
-          <p class="eyebrow">Преимущества<br />сервиса</p>
-          <div class="features">
-            <article class="feature feature--image">
-              <img
-                src="images/benefits-musician.webp"
-                width="1161"
-                height="1354"
-                loading="lazy"
-                decoding="async"
-                alt="Музыкант играет на сцене"
-              />
-              <div>
-                <h3>Видеолента</h3>
-                <p>
-                  <span>Оцени звучание. Послушай записи и посмотри</span>
-                  <span
-                    >видео, чтобы понять, подходит ли тебе манера игры.</span
-                  >
-                </p>
+      <section class="service-process" id="process" aria-label="Как работает сервис">
+        <ol class="service-process__cards" role="list">
+          <li class="service-process__card">
+            <div class="service-process__flip">
+              <div class="service-process__front">
+                <div class="service-process__number" aria-hidden="true">
+                  <span>(</span><span>01</span><span>)</span>
+                </div>
+                <div class="service-process__copy">
+                  <h2>Создай заявку</h2>
+                  <p>Опиши свой проект, укажи нужный инструмент, дату выступления и бюджет.</p>
+                </div>
               </div>
-            </article>
-            <article class="feature">
-              <img
-                src="images/step-listen.webp"
-                width="1774"
-                height="887"
-                loading="lazy"
-                decoding="async"
-                alt="Музыкант играет на гитаре"
-              />
-              <h3>Поиск под задачу</h3>
-              <p>
-                Укажи инструмент, формат проекта, дату и бюджет, если он уже
-                известен.
-              </p>
-            </article>
-            <article class="feature">
-              <img
-                src="images/step-agreement.webp"
-                width="1774"
-                height="887"
-                loading="lazy"
-                decoding="async"
-                alt="Музыканты выступают вместе"
-              />
-              <h3>Обсуждение напрямую</h3>
-              <p>
-                Договорись с музыкантом о материале, подготовке, сроках и
-                гонораре.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="process">
-        <div class="container">
-          <p class="eyebrow">Как работает?</p>
-          <div class="steps" tabindex="0" aria-label="Этапы работы сервиса">
-            <article class="step">
-              <span class="step__number">1</span>
-              <h3>Расскажи о проекте</h3>
-              <p>
-                Например, тебе нужен басист на запись двух инди-треков. Укажи
-                даты и добавь демо, если оно есть.
-              </p>
-              <img
-                src="images/step-project.webp"
-                width="1774"
-                height="887"
-                loading="lazy"
-                decoding="async"
-                alt="Музыканты обсуждают проект"
-              />
-            </article>
-            <article class="step">
-              <span class="step__number">2</span>
-              <h3>Послушай музыкантов</h3>
-              <p>
-                Посмотри примеры игры и выбери, с кем хочешь обсудить проект.
-              </p>
-              <img
-                src="images/step-listen.webp"
-                width="1774"
-                height="887"
-                loading="lazy"
-                decoding="async"
-                alt="Музыкант играет на гитаре"
-              />
-            </article>
-            <article class="step">
-              <span class="step__number">3</span>
-              <h3>Договорись об условиях</h3>
-              <p>Сверьте даты, объём работы и гонорар.</p>
-              <img
-                src="images/step-agreement.webp"
-                width="1774"
-                height="887"
-                loading="lazy"
-                decoding="async"
-                alt="Рок-группа выступает на сцене"
-              />
-            </article>
-          </div>
-          <div class="slider-controls" aria-label="Управление слайдером">
-            <button
-              class="slider-control slider-control--prev"
-              type="button"
-              aria-label="Предыдущий этап"
-            >
-              <span aria-hidden="true"></span>
-            </button>
-            <button
-              class="slider-control slider-control--next"
-              type="button"
-              aria-label="Следующий этап"
-            >
-              <span aria-hidden="true"></span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--dark" id="audience">
-        <div class="container audience">
-          <p class="eyebrow">Кому подойдёт сервис?</p>
-          <div class="audience__content">
-            <div class="audience__list">
-              <p
-                class="audience__option"
-                data-image="images/audience-musician.webp"
-                data-alt="Артист выступает с микрофоном"
-              >
-                Артистам
-              </p>
-              <p
-                class="audience__option"
-                data-image="images/concert-musician.webp"
-                data-alt="Гитарист выступает с группой"
-              >
-                Группам
-              </p>
-              <p
-                class="audience__option"
-                data-image="images/about-musician.webp"
-                data-alt="Музыкант записывает басовую партию"
-              >
-                Продюсерам
-              </p>
-              <p
-                class="audience__option"
-                data-image="images/benefits-musician.webp"
-                data-alt="Барабанщица играет на установке"
-              >
-                Сессионным музыкантам
-              </p>
+              <img class="service-process__back" src="images/step-project.webp" alt="Музыканты обсуждают проект" aria-hidden="true" loading="lazy" decoding="async" />
             </div>
-            <div class="audience__preview" aria-live="polite">
-              <img
-                src="images/audience-musician.webp"
-                srcset="
-                  images/audience-musician-320.webp  320w,
-                  images/audience-musician-640.webp  640w,
-                  images/audience-musician-960.webp  960w,
-                  images/audience-musician.webp     1254w
-                "
-                sizes="(max-width: 600px) 92vw, 13.2813vw"
-                width="1254"
-                height="1254"
-                loading="lazy"
-                decoding="async"
-                alt="Артист выступает с микрофоном"
-              />
+            <button class="service-process__toggle" type="button" aria-pressed="false" aria-label="Фото этапа «Создай заявку»"></button>
+          </li>
+          <li class="service-process__card">
+            <div class="service-process__flip">
+              <div class="service-process__front">
+                <div class="service-process__number" aria-hidden="true">
+                  <span>(</span><span>02</span><span>)</span>
+                </div>
+                <div class="service-process__copy">
+                  <h2>Изучи профили</h2>
+                  <p>Посмотри видеопортфолио музыкантов и выбери подходящего исполнителя.</p>
+                </div>
+              </div>
+              <img class="service-process__back" src="images/step-listen.webp" alt="Музыкант играет на гитаре" aria-hidden="true" loading="lazy" decoding="async" />
             </div>
-          </div>
-          <div class="audience__equalizer" aria-hidden="true">
-            <i style="--a: 4; --b: 6; --c: 5; --d: 7"></i
-            ><i style="--a: 7; --b: 5; --c: 6; --d: 4"></i
-            ><i style="--a: 5; --b: 7; --c: 4; --d: 6"></i>
-            <i style="--a: 4; --b: 3; --c: 6; --d: 5"></i
-            ><i style="--a: 1; --b: 2; --c: 1; --d: 2"></i
-            ><i style="--a: 2; --b: 1; --c: 2; --d: 1"></i>
-            <i style="--a: 1; --b: 2; --c: 1; --d: 2"></i
-            ><i style="--a: 2; --b: 1; --c: 2; --d: 1"></i
-            ><i style="--a: 4; --b: 6; --c: 3; --d: 5"></i>
-            <i style="--a: 5; --b: 4; --c: 7; --d: 6"></i
-            ><i style="--a: 7; --b: 5; --c: 6; --d: 4"></i
-            ><i style="--a: 6; --b: 7; --c: 4; --d: 5"></i>
-          </div>
-        </div>
+            <button class="service-process__toggle" type="button" aria-pressed="false" aria-label="Фото этапа «Изучи профили»"></button>
+          </li>
+          <li class="service-process__card">
+            <div class="service-process__flip">
+              <div class="service-process__front">
+                <div class="service-process__number" aria-hidden="true">
+                  <span>(</span><span>03</span><span>)</span>
+                </div>
+                <div class="service-process__copy">
+                  <h2>Договорись о встрече</h2>
+                  <p>Свяжись с музыкантом, обсуди условия сотрудничества и назначь встречу.</p>
+                </div>
+              </div>
+              <img class="service-process__back" src="images/step-agreement.webp" alt="Рок-группа выступает на сцене" aria-hidden="true" loading="lazy" decoding="async" />
+            </div>
+            <button class="service-process__toggle" type="button" aria-pressed="false" aria-label="Фото этапа «Договорись о встрече»"></button>
+          </li>
+        </ol>
       </section>
 
-      <section class="section" id="pricing">
-        <div class="container">
-          <p class="eyebrow">Тарифы</p>
-          <div class="prices" tabindex="0" aria-label="Карусель тарифов">
-            <article>
-              <p class="price">0₽</p>
-              <h3>Бесплатно</h3>
-              <p>Одна анкета и 10 мэтчей<br />в месяц</p>
-            </article>
-            <article>
-              <p class="price">390₽</p>
-              <h3>Pro</h3>
-              <p>Неограниченное<br />количество анкет и мэтчей</p>
-            </article>
-            <article>
-              <p class="price">990₽</p>
-              <h3>Премиум</h3>
-              <p>Индивидуальная подписка<br />на внеплановые репетиции</p>
-            </article>
+      <section class="service-benefits" id="benefits" aria-label="Преимущества сервиса">
+        <article class="service-benefits__row">
+          <div class="service-benefits__icon">
+            <img src="images/redesign-benefit-music.svg" alt="" />
           </div>
-          <div
-            class="pricing-controls"
-            aria-label="Управление каруселью тарифов"
-          >
-            <button
-              class="pricing-control pricing-control--prev"
-              type="button"
-              aria-label="Предыдущий тариф"
-            >
-              <span aria-hidden="true"></span>
-            </button>
-            <button
-              class="pricing-control pricing-control--next"
-              type="button"
-              aria-label="Следующий тариф"
-            >
-              <span aria-hidden="true"></span>
-            </button>
+          <div class="service-benefits__copy">
+            <h2>Музыка вместо сухих анкет</h2>
+            <p>В основе Alter Band — видеопортфолио музыкантов.</p>
           </div>
-        </div>
+        </article>
+        <article class="service-benefits__row">
+          <div class="service-benefits__icon">
+            <img src="images/redesign-benefit-opportunities.svg" alt="" />
+          </div>
+          <div class="service-benefits__copy">
+            <h2>Возможности для обеих сторон</h2>
+            <p>Новые проекты и круг знакомств.</p>
+          </div>
+        </article>
+        <article class="service-benefits__row">
+          <div class="service-benefits__icon">
+            <img src="images/redesign-benefit-collaboration.svg" alt="" />
+          </div>
+          <div class="service-benefits__copy">
+            <h2>Свобода сотрудничества</h2>
+            <p>Выстраивай сотрудничество под свои задачи.</p>
+          </div>
+        </article>
       </section>
 
-      <section class="section" id="faq">
-        <div class="container faq">
-          <p class="eyebrow">FAQ</p>
+      <section class="service-audience" id="audience" aria-labelledby="audience-title">
+        <h2 class="service-audience__label" id="audience-title">Для кого?</h2>
+        <div class="service-audience__options" role="group" aria-labelledby="audience-title">
+          <button type="button" aria-pressed="false" data-audience="bands" data-image="images/Репетиция в лиловом свете.png" data-alt="Репетиция группы в лиловом свете">Группам</button>
+          <button type="button" aria-pressed="true" data-audience="artists" data-image="images/redesign-audience-artist.png" data-alt="Артист выступает на сцене">Артистам</button>
+          <button type="button" aria-pressed="false" data-audience="producers" data-image="images/Продюсер за микшерным пультом.png" data-alt="Продюсер за микшерным пультом">Продюсерам</button>
+          <button type="button" aria-pressed="false" data-audience="session" data-image="images/benefits-musician.webp" data-alt="Барабанщица на сцене">Сессионщикам</button>
+        </div>
+        <div class="service-audience__photo" role="img" aria-label="Артист выступает на сцене"></div>
+        <p class="service-audience__lead" aria-live="polite" aria-atomic="true">
+          <span data-audience-copy="bands" hidden>Находи музыкантов на замену для концертов, репетиций и записей.</span>
+          <span data-audience-copy="artists">Находи музыкантов <br />для концертов, студийных записей и новых проектов.</span>
+          <span data-audience-copy="producers" hidden>Подбирай исполнителей для студийных проектов и оценивай их игру по видео.</span>
+          <span data-audience-copy="session" hidden>Покажи свою игру в видеопортфолио, чтобы артисты могли пригласить тебя в свои проекты.</span>
+        </p>
+        <p class="service-audience__caption">
+          Alter Band объединяет музыкантов, артистов <br />и всех, кто создаёт музыку.
+        </p>
+      </section>
+
+      <section class="service-faq" id="faq" aria-label="Часто задаваемые вопросы">
+        <div class="service-faq__contact">
+          <p>Есть вопросы?</p>
+          <h2>Свяжитесь с нами<br />по телефону или почте</h2>
+          <a class="service-faq__link" href="mailto:alterbnd@yandex.com">Связаться</a>
+        </div>
+        <div class="service-faq__items">
           <details name="faq" open>
             <summary>Можно найти музыканта на один раз?</summary>
-            <p>Да, Alter Band рассчитан в том числе на разовые проекты.</p>
+            <p>Да, через Alter Band можно найти музыканта даже для одного выступления или записи.</p>
           </details>
           <details name="faq">
             <summary>Кто определяет гонорар?</summary>
             <p>Артист и музыкант обсуждают сумму и условия оплаты напрямую.</p>
           </details>
           <details name="faq">
-            <summary>
-              Можно оставить заявку, если<br />я сессионный музыкант?
-            </summary>
-            <p>
-              Да. Оставь свои контакты, и мы расскажем об условиях участия в
-              первом запуске.
-            </p>
+            <summary>Можно оставить заявку, если я сессионный музыкант?</summary>
+            <p>Да. Оставь свои контакты, и мы расскажем об условиях участия в первом запуске.</p>
           </details>
         </div>
       </section>
 
-      <section class="signup" id="signup">
-        <img
-          src="images/signup-background.webp"
-          width="1906"
-          height="825"
-          loading="lazy"
-          decoding="async"
-          alt="Музыканты выступают на сцене"
-        />
-        <div class="signup__content container">
-          <h2><strong>Попробуй</strong><span>Первым</span></h2>
-          <p>
-            Сейчас Alter Band готовится к запуску.<br />Оставь e-mail, чтобы
-            получить приглашение<br />и узнать условия участия в первом запуске.
-          </p>
+      <section class="signup" id="signup" aria-labelledby="signup-title">
+        <div class="signup__background" aria-hidden="true">
+          <img class="signup__base" src="images/redesign-signup-base.png" alt="" loading="lazy" decoding="async" />
+          <img class="signup__stage" src="images/redesign-signup-stage.png" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="signup__content">
+          <div class="signup__intro">
+            <h2 id="signup-title">Попробуй первым!</h2>
+            <p>Alter Band готовится к запуску.<br />Оставь e-mail, чтобы получить приглашение.</p>
+          </div>
           <form
             class="signup__form"
             action="https://formspree.io/f/myewknar"
@@ -496,64 +308,48 @@
       <div class="footer__links">
         <nav class="footer__nav" aria-label="Навигация в подвале">
           <p>Навигация</p>
-          <div class="footer__nav-columns">
-            <div>
-              <a href="#about">О&nbsp; нас</a>
-              <a href="#benefits">Преимущества</a>
-              <a href="#audience">Для кого</a>
-            </div>
-            <div>
-              <a href="#process">Как работает</a>
-              <a href="#faq">FAQ</a>
-            </div>
-          </div>
+          <a href="#about">О нас</a>
+          <a href="#benefits">Преимущества</a>
+          <a href="#audience">Для кого</a>
+          <a href="#faq">FAQ</a>
+          <a href="#signup">Заявка</a>
         </nav>
+        <div class="footer__contacts">
+          <p>Контакты</p>
+          <a href="tel:+79138874529">8 (913) 887-45-29</a>
+          <a href="mailto:alterbnd@yandex.com">alterbnd@yandex.com</a>
+        </div>
         <div class="footer__socials">
           <p>Соцсети</p>
           <a
             href="https://dzen.ru/id/6ae25464f3d703645be7f0e9"
             target="_blank"
             rel="noopener noreferrer"
-            >Дзен <span aria-hidden="true">↗</span></a
+            >Дзен</a
           >
           <a
             href="https://t.me/alterband"
             target="_blank"
             rel="noopener noreferrer"
-            >Telegram <span aria-hidden="true">↗</span></a
+            >Telegram</a
           >
           <a
             href="https://vk.ru/alter_band"
             target="_blank"
             rel="noopener noreferrer"
-            >VK <span aria-hidden="true">↗</span></a
+            >VK</a
           >
         </div>
-        <div class="footer__beta">
-          <p>Beta-версия</p>
-          <a
-            class="footer__beta-link"
-            href="https://web.telegram.org/a/#9233189927"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Telegram-бот <span aria-hidden="true">↗</span></a
-          >
-        </div>
-        <div class="footer__contacts">
-          <p>Контакты</p>
-          <a href="tel:+79138874529">8 (913) 887-45-29</a>
-          <a href="mailto:alterbnd@yandex.com">alterbnd@yandex.com</a>
-        </div>
+        <p class="footer__copyright">© 2026 Alter Band</p>
       </div>
-      <a class="footer__logo" href="#top" aria-label="Alter Band, наверх"
-        ><span>Alter</span><i>Band</i></a
-      >
+      <a class="footer__logo" href="#top" aria-label="Alter Band, наверх">A<span>L</span><b>T</b>ER BAND</a>
     </footer>
 
     <a class="compact-logo" href="#top" aria-label="Alter Band, наверх">
-      <img src="images/logo.svg" alt="" />
+      <img src="images/hero-logo-divider.svg" alt="" width="2" height="45" />
+      <span aria-hidden="true">AB</span>
     </a>
-    <span class="custom-cursor" aria-hidden="true"></span>
+    <span class="cursor-trail" aria-hidden="true"></span>
     <script src="script.js"></script>
   </body>
 </html>
