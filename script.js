@@ -79,11 +79,14 @@ window.addEventListener('resize', updateDesktopMenu)
 updateDesktopMenu()
 
 const signupSection = document.querySelector('#signup')
+const heroBrand = document.querySelector('.hero__brand')
 if (signupSection && heroNavigation && typeof IntersectionObserver === 'function') {
   const signupNavigationObserver = new IntersectionObserver(([entry]) => {
-    const isSignupVisible = entry.isIntersecting && entry.intersectionRatio > 0.08
+    const isSignupVisible = entry.isIntersecting && entry.intersectionRatio >= 0.08
     heroNavigation.classList.toggle('nav-hidden', isSignupVisible)
     compactLogo?.classList.toggle('nav-hidden', isSignupVisible)
+    heroBrand?.classList.toggle('nav-hidden', isSignupVisible)
+    if (isSignupVisible) setMenuOpen(false)
   }, { threshold: [0, 0.08] })
   signupNavigationObserver.observe(signupSection)
 }

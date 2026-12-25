@@ -704,13 +704,6 @@ input {
   aspect-ratio: 376 / 551;
 }
 
-.band-about__photo--main .band-about__base {
-  top: -0.08%;
-  left: -13.93%;
-  width: 117.31%;
-  height: 100%;
-}
-
 .band-about__photo--main .band-about__crop {
   top: -12%;
   left: -44%;
@@ -723,12 +716,6 @@ input {
   left: 79.166667%;
   width: 12.5%;
   aspect-ratio: 1;
-}
-
-.band-about__photo--detail .band-about__base {
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 .band-about__photo--detail .band-about__crop {
@@ -822,13 +809,6 @@ input {
     linear-gradient(#000, #000);
 }
 
-.concert__base {
-  top: -2.82%;
-  left: 0;
-  width: 100%;
-  height: 105.65%;
-}
-
 .concert__crop {
   top: -18.6188%;
   left: -18.8641%;
@@ -884,6 +864,8 @@ input {
   .band-about__copy p {
     max-width: none;
     margin-top: 1em;
+    font-size: clamp(16px, 2.8vw, 22px);
+    line-height: 1.4;
   }
 
   .band-about__photo,
@@ -897,12 +879,24 @@ input {
     align-self: end;
   }
 
+  .band-about__photo .band-about__crop,
+  .concert__crop {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .band-about__photo--main .band-about__crop {
+    object-position: 54% center;
+  }
+
   .concert__stage {
     display: grid;
     height: auto;
     justify-items: center;
     gap: clamp(18px, 5vw, 34px);
-    padding: clamp(84px, 12vw, 100px) 20px clamp(48px, 10vw, 72px);
+    padding: clamp(56px, 12vw, 92px) 20px clamp(48px, 10vw, 72px);
   }
 
   .concert__title {
@@ -1203,7 +1197,7 @@ input {
   .service-process__number {
     gap: 0.06em;
     min-height: 1.3em;
-    font-size: clamp(155px, 47vw, 245px);
+    font-size: clamp(112px, 40vw, 220px);
     transform: none;
   }
 
@@ -1227,8 +1221,8 @@ input {
   }
 
   .service-benefits__row {
-    grid-template-columns: 52px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: clamp(38px, 10vw, 52px) minmax(0, 1fr);
+    gap: clamp(12px, 4vw, 16px);
     min-height: 140px;
     padding: 24px max(20px, 6vw);
   }
@@ -1548,6 +1542,7 @@ input {
 }
 
 .hero .nav.nav-hidden,
+.hero__brand.nav-hidden,
 .compact-logo.nav-hidden {
   opacity: 0;
   visibility: hidden;
@@ -1602,7 +1597,7 @@ input {
   }
 
   .service-audience__options {
-    --audience-active-size: clamp(26px, 7.5vw, 38px);
+    --audience-active-size: clamp(22px, 6.5vw, 38px);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -1613,7 +1608,7 @@ input {
     padding: 4px;
     border: 1px solid #e8e4ea;
     border-radius: 4px;
-    font-size: clamp(24px, 6vw, 32px);
+    font-size: clamp(21px, 6vw, 36px);
     touch-action: manipulation;
   }
 
@@ -1624,6 +1619,7 @@ input {
 
   .service-audience__photo {
     width: min(100%, 420px);
+    justify-self: center;
   }
 
   .service-audience__lead {
@@ -1682,6 +1678,10 @@ input {
     padding: 12px 26px 18px 0;
   }
 
+  .signup {
+    scroll-margin-top: 0;
+  }
+
   .signup__background img {
     width: 100%;
     height: 100%;
@@ -1717,7 +1717,7 @@ input {
 
   .signup__form input,
   .signup__form button {
-    min-height: 42px;
+    min-height: 48px;
     padding-inline: 16px;
     font-size: 16px;
   }
@@ -1817,6 +1817,12 @@ input {
 
   .footer__contacts a {
     overflow-wrap: anywhere;
+  }
+
+  .footer__links a {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
   }
 
   .footer__copyright {
@@ -2077,8 +2083,8 @@ input {
 
   .hero .nav__cta,
   .hero .nav__toggle {
-    min-height: 54px;
-    padding-inline: clamp(14px, 4.1vw, 22px);
+    min-height: clamp(48px, 13.5vw, 54px);
+    padding-inline: clamp(12px, 4.1vw, 22px);
     font-size: clamp(15px, 4.1vw, 18px);
   }
 
