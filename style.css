@@ -1407,7 +1407,9 @@ input {
 
 .signup {
   position: relative;
-  min-height: 46.510417vw;
+  display: grid;
+  min-height: 52vw;
+  min-height: max(52vw, 78svh);
   isolation: isolate;
   color: var(--white);
   background: #161124;
@@ -1455,7 +1457,8 @@ input {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  padding: 11.15vw 20px 6vw;
+  align-content: center;
+  padding: 6vw 20px;
   text-align: center;
 }
 
@@ -1647,6 +1650,7 @@ input {
   }
 
   .signup {
+    min-height: clamp(420px, 72svh, 640px);
     scroll-margin-top: 0;
   }
 
@@ -1656,9 +1660,7 @@ input {
   }
 
   .signup__content {
-    min-height: 278px;
-    padding: 54px 16px 42px;
-    align-content: center;
+    padding: 48px 16px;
   }
 
   .signup h2 {
