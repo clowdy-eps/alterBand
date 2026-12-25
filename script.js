@@ -78,6 +78,16 @@ window.addEventListener('scroll', updateDesktopMenu, { passive: true })
 window.addEventListener('resize', updateDesktopMenu)
 updateDesktopMenu()
 
+const signupSection = document.querySelector('#signup')
+if (signupSection && heroNavigation && typeof IntersectionObserver === 'function') {
+  const signupNavigationObserver = new IntersectionObserver(([entry]) => {
+    const isSignupVisible = entry.isIntersecting && entry.intersectionRatio > 0.08
+    heroNavigation.classList.toggle('nav-hidden', isSignupVisible)
+    compactLogo?.classList.toggle('nav-hidden', isSignupVisible)
+  }, { threshold: [0, 0.08] })
+  signupNavigationObserver.observe(signupSection)
+}
+
 const cursorTrail = document.querySelector('.cursor-trail')
 
 if (cursorTrail) {
