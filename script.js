@@ -32,7 +32,7 @@ document.addEventListener('keydown', (event) => {
   }
 })
 
-const desktopMenuQuery = window.matchMedia('(min-width: 601px)')
+const desktopMenuQuery = window.matchMedia('(width > 900px)')
 const secondScreen = document.querySelector('#about')
 let isCompactMenu = false
 let compactMenuReadyFrame = 0
@@ -348,7 +348,7 @@ if (concert) {
   const stage = concert.querySelector('.concert__stage')
   const words = [...concert.querySelectorAll('.concert__title span')]
   const frames = [...concert.querySelectorAll('.concert__frame')]
-  const mobile = window.matchMedia('(max-width: 800px)')
+  const mobile = window.matchMedia('(max-width: 900px)')
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)')
   const clampProgress = (progress) => Math.min(1, Math.max(0, progress))
   const easeOut = (progress) => 1 - (1 - clampProgress(progress)) ** 3
@@ -369,7 +369,7 @@ if (concert) {
     const { top } = concert.getBoundingClientRect()
     if (mobile.matches) {
       const progress = (window.innerHeight * 0.82 - top) / (window.innerHeight * 0.22)
-      moveWords(easeOut(progress), 115, '%')
+      moveWords(easeOut(progress), 6, 'vw')
       return
     }
 
